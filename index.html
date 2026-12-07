@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ma galerie de photos interactive</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+      }
+      #image {
+        width: 600px;
+        max-width: 100%;
+        height: 400px;
+        margin: 20px auto;
+        border: 2px solid #222;
+        background-color: #444;
+        color: #fff;
+        font-size: 1.3em;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .preview {
+        width: 150px;
+        height: 100px;
+        margin: 5px;
+        object-fit: cover;
+        cursor: pointer;
+      }
+      .preview:focus {
+        outline: 4px solid #0050c8;
+      }
+    </style>
+  </head>
+  <body onload="addTabIndex()">
+    <h1>Ma galerie de photos</h1>
+    <h2>Survolez ou sélectionnez une image</h2>
+
+    <div id="image">Hover over an image below to display here</div>
+
+    <div>
+      <img
+        class="preview"
+        src="https://picsum.photos/id/10/600/400"
+        alt="Forêt et lac au lever du jour"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+      <img
+        class="preview"
+        src="https://picsum.photos/id/20/600/400"
+        alt="Bureau avec un carnet et un stylo"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+      <img
+        class="preview"
+        src="https://picsum.photos/id/30/600/400"
+        alt="Tasse blanche posée sur une table"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+      <img
+        class="preview"
+        src="https://picsum.photos/id/40/600/400"
+        alt="Chat endormi sur un canapé"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+      <img
+        class="preview"
+        src="https://picsum.photos/id/50/600/400"
+        alt="Paysage de montagne sous un ciel nuageux"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+      <img
+        class="preview"
+        src="https://picsum.photos/id/60/600/400"
+        alt="Salle de réunion moderne avec grandes fenêtres"
+        onmouseover="upDate(this)"
+        onmouseleave="unDo()"
+        onfocus="upDate(this)"
+        onblur="unDo()"
+      />
+    </div>
+
+    <script>
+      function upDate(previewPic) {
+        console.log("upDate déclenché :", previewPic.alt);
+        document.getElementById("image").innerHTML = previewPic.alt;
+        document.getElementById("image").style.backgroundImage =
+          "url('" + previewPic.src + "')";
+      }
+
+      function unDo() {
+        console.log("unDo déclenché");
+        document.getElementById("image").style.backgroundImage = "url('')";
+        document.getElementById("image").innerHTML =
+          "Hover over an image below to display here";
+      }
+
+      function addTabIndex() {
+        console.log("Page chargée : ajout des tabindex");
+        var images = document.querySelectorAll(".preview");
+        for (var i = 0; i < images.length; i++) {
+          images[i].setAttribute("tabindex", "0");
+        }
+      }
+    </script>
+  </body>
+</html>
